@@ -16,6 +16,11 @@ ENTRY = (
 
 
 def main() -> None:
+    # The sealed gate allows 1-160 characters; fail loudly here rather
+    # than emit a line the gate would refuse.
+    assert 1 <= len(ENTRY) <= 160, (
+        f"entry is {len(ENTRY)} characters, gate needs 1-160"
+    )
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
         f.write(ENTRY)
